@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style> 
+    * {
+      animation: initial-fade 0.8s ease-out;
+    }
+
+    @keyframes initial-fade {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1; 
+        transform: translateY(0);
+      }
+    }
+
+    .section-transition {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease-out;
+    }
+
+    .section-transition.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide-in-left {
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .slide-in-right {
+      animation: slideInRight 0.8s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0; 
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.8s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0); 
+      }
+    }
+    html{
+      scroll-behavior: smooth;
+     
+    }
+
+    a {
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: #A6A6A6;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+a:hover::after {
+  width: 100%;
+  animation: heartbeat116 1.5s ease-in-out 0.3s infinite;
+}
+
+@keyframes heartbeat116 {
+  0%, 100% {
+    width: 100%;
+  }
+  50% {
+    width: 60%;
+  }
+}
+a:hover {
+  color: rgb(0, 0, 0) !important; 
+}
+ .float-animate {
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /*  Added scroll-triggered animations using animation-timeline: view() */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1s ease-out forwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      animation: fadeLeft 1s ease-out forwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes fadeLeft {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .fade-right {
+      opacity: 0;
+      transform: translateX(50px);
+      animation: fadeRight 1s ease-out forwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes fadeRight {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .fade-scale {
+      opacity: 0;
+      transform: scale(0.9);
+      animation: fadeScale 1.2s ease-out forwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes fadeScale {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /*  Added scroll animations for service cards */
+    .service-card {
+      animation: slideInUp 0.8s ease-out forwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /*  Added scroll animations for experience items */
+    .experience-item {
+      animation: slideInLeft 0.8s ease-out forwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /*  Added scroll animations for work cards */
+    .work-card {
+      animation: zoomIn 0.8s ease-out forwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /*  Added scroll animations for testimonial cards */
+    .testimonial-card {
+      animation: fadeInUp 0.8s ease-out forwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /*  Added navigation link active state animation */
+    nav a {
+      transition: all 0.3s ease;
+    }
+
+    nav a:target,
+    nav a:focus {
+      animation: navPulse 0.6s ease-out;
+    }
+
+    @keyframes navPulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /*  Added section entrance animation */
+    section {
+      animation: sectionFadeIn 0.6s ease-out;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+
+    @keyframes sectionFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+  </style>
+</head>
+
+<body class="bg-gray-100">
+
+  <nav class=" ml-[7%] shadow-md rounded-full bg-gray-100 fixed top-0 left-0 w-[86%]  z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex-shrink-0 text-2xl font-bold text-black-400" style="font-family: 'Poppins', sans-serif;">
+          Yaseen Khan
+        </div>
+
+        <div class="hidden md:flex space-x-8 text-gray-700 font-medium">
+          <a href="#home" class="hover:text-indigo-600 transition">HOME</a>
+          <a href="#service" class="hover:text-indigo-600 transition">SERVICES</a>
+            <a href="#experience" class="hover:text-indigo-600 transition">EXPERIENCE</a>
+          <a href="#works" class="hover:text-indigo-600 transition">WORKS</a>
+          <a href="#team" class="hover:text-indigo-600 transition">TEAM</a>
+          <a href="#footer" class="hover:text-indigo-600 transition">FOOTER</a>
+        
+        </div>
+
+        <div className="flex items-center gap-2 text-black-400 font-semibold">
+  <i className="fas fa-phone-alt"></i>
+  <span>+92 300 1234567</span>
+</div>
+
+        <div class="md:hidden flex items-center">
+          <button id="menu-btn" class="text-gray-700 focus:outline-none text-2xl">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+      <div class="px-4 py-3 space-y-2 text-gray-700 font-medium">
+        <a href="#" class="block hover:text-indigo-600">Home</a>
+        <a href="#" class="block hover:text-indigo-600">About</a>
+        <a href="#" class="block hover:text-indigo-600">Services</a>
+        <a href="#" class="block hover:text-indigo-600">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- hero section -->
+
+ <section id="home" class="pt-28 w-full max-w-6xl mx-auto p-6">
+  <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-10">
+    <div class="md:w-1/2 text-center md:text-left fade-left">
+      <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-4 text-black-400">Hey There, <br>I'm Yaseen</h1>
+    </div>
+    <div class="md:w-1/2 flex justify-center md:ml-10 fade-right">
+      <p1 class="text-base ml-[20px] md:text-xl text-black-400 text-center md:text-left">I design beautifully simple <br>things, And I love what I do</p1>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mt-[150px] items-start">
+    <div class="bg-gray-100 p-6 rounded-xl flex flex-col items-center relative fade-up">
+      <span class="mr-[220px] text-5xl font-bold absolute text-black-400">10</span>
+      <h2 class="text-sm font-bold mb-2 text-black-400 mr-[100px] mt-[10px] absolute">YEARS</h2>
+      <p class="text-sm font-bold mb-2 text-black-400 mr-[65px] mt-[30px]">EXPERIENCE</p>
+    </div>
+
+    <div class="bg-gray-100 p-6 rounded-xl h-[400px] md:h-[500px] place-self-start md:mt-[-250px] overflow-hidden flex justify-center items-center fade-scale">
+      <img src="./IMG-20230204-WA0222-removebg-preview.png"
+           alt="Transparent Image"
+           class="w-auto max-w-[80%] md:max-w-full h-auto object-contain bg-transparent drop-shadow-lg float-animate" />
+    </div>
+
+    <div class="relative bg-gray-100 p-6 rounded-xl place-self-start text-center fade-up">
+      <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 w-16 h-16 rounded-full overflow-hidden border-2 border-black">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png"
+             alt=""
+             class="w-full h-full object-cover">
+      </div>
+      <h2 class="text-2xl font-bold mt-10 text-gray-800">
+        IDF CERTIFIED <br> PROFESSIONAL <br> UI/UX DESIGNER
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- section one -->
+
+ <section id="service" class="py-20 px-6 md:px-16 lg:px-24 flex flex-col lg:flex-row items-start justify-between gap-10 bg-white shadow-md rounded-2xl max-w-6xl mx-auto mb-20 min-h-[500px]">
+    
+  <div class="flex flex-col gap-6 w-full lg:w-1/3">
+    <div class="service-card flex items-center gap-4 bg-white shadow-md rounded-2xl p-5 hover:shadow-lg transition">
+      <div class="bg-teal-700 text-white p-4 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v16l-4-4H4a1 1 0 01-1-1V4z" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold">Website Design</h3>
+        <p class="text-gray-500 text-sm">15 Projects</p>
+      </div>
+    </div>
+
+    <div class="service-card flex items-center gap-4 bg-white shadow-md rounded-2xl p-5 hover:shadow-lg transition">
+      <div class="bg-yellow-400 text-white p-4 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4h10M7 8h10M5 12h14M9 16h6M11 20h2" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold">Mobile App Design</h3>
+        <p class="text-gray-500 text-sm">9 Projects</p>
+      </div>
+    </div>
+
+    <div class="service-card flex items-center gap-4 bg-white shadow-md rounded-2xl p-5 hover:shadow-lg transition">
+      <div class="bg-orange-500 text-white p-4 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m0 0l-3-3m3 3l3-3m0 0V8m0 8h-6" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold">Brand Identity</h3>
+        <p class="text-gray-500 text-sm">5 Projects</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-full lg:w-1/2 space-y-6 fade-up">
+    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">What do I help?</h2>
+    <p class="text-gray-600 leading-relaxed">
+      I will help you with finding a solution and solving your problems.
+      We use process design to create digital products. Besides that, it also helps your business.
+    </p>
+    <p class="text-gray-600 leading-relaxed">
+      We use process design to create digital products. Besides that, it also helps your business.
+    </p>
+
+    <div class="flex gap-10 pt-4">
+      <div>
+        <h3 class="text-3xl font-bold text-gray-900">285+</h3>
+        <p class="text-gray-500">Project Completed</p>
+      </div>
+      <div>
+        <h3 class="text-3xl font-bold text-gray-900">190+</h3>
+        <p class="text-gray-500">Happy Clients</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- section two -->
+
+
+<div id="experience" class="bg-gray-100 py-10 px-4 sm:px-8">
+  <h2 class="text-6xl font-bold text-center text-[#1c2b4a] mb-12 fade-up">My Work Experience</h2>
+
+  <div class="space-y-12 max-w-5xl mx-auto">
+
+   
+    <div class="experience-item grid grid-cols-3 items-start gap-4">
+      
+      <div class="text-[#1c2b4a]">
+        <p class="text-xl font-bold">Self-Employed, Brisbane</p>
+        <p class="text-sm">Sep 2016 - Aug 2014</p>
+      </div>
+
+      
+      <div class="flex flex-col items-center relative">
+        <div class="w-4 h-4 bg-teal-500 rounded-full z-10"></div>
+        <div class="border-l-2 border-dashed border-gray-400 h-[100px] mt-1"></div>
+      </div>
+
+     
+      <div class="text-[#1c2b4a]">
+        <p class="text-xl font-bold">Visual Designer</p>
+        <p class="text-sm mt-2">
+          A visual designer designs for a variety of platforms, which may include Internet and intranet sites, games, movies, kiosks and wearables. In short, they create the concepts.
+        </p>
+      </div>
+    </div>
+
+    
+    <div class="experience-item grid grid-cols-3 items-start gap-4">
+      <div class="text-[#1c2b4a]">
+        <p class="text-xl font-bold">New Man Services</p>
+        <p class="text-sm">Jan 17 - Mar 2018</p>
+      </div>
+      <div class="flex flex-col items-center relative">
+        <div class="w-4 h-4 bg-red-500 rounded-full z-10"></div>
+        <div class="border-l-2 border-dashed border-gray-400 h-[100px] mt-1"></div>
+      </div>
+      <div class="text-[#1c2b4a]">
+        <p class="text-xl font-bold">UI/UX Designer</p>
+        <p class="text-sm mt-2">
+          User interface design or user interface engineering is the design of user interfaces for machines and software, such as computers, home appliances, mobile devices.
+        </p>
+      </div>
+    </div>
+
+    
+    <div class="experience-item grid grid-cols-3 items-start gap-4">
+      <div class="text-[#1c2b4a]">
+        <p class="text-xl font-bold">Global Solution</p>
+        <p class="text-sm">Feb 2019 - Mar 2020</p>
+      </div>
+     <div class="flex flex-col items-center relative">
+        <div class="w-4 h-4 bg-yellow-500 rounded-full z-10"></div>
+        <div class="border-l-2 border-dashed border-gray-400 h-[100px] mt-1"></div>
+      </div>
+      <div class="text-[#1c2b4a]">
+        <p class="text-xl font-bold">Sr. Product Designer</p>
+        <p class="text-sm mt-2">
+          Find Product Photography Canada. Large Selection. Always Sale. Cheap Prices. Full Offer. Save Online. Compare Online. Simple Search. The Best Price. Compare Simply.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- section three -->
+
+<section id="works" class="flex flex-col rounded-3xl items-center justify-center min-h-screen  w-[86%] ml-[7%] bg-white p-6">
+  
+  <div class="text-center mb-10 mr-[50%] fade-up">
+    <h1 class="text-4xl md:text-6xl font-bold mb-4 text-gray-800">My Latest Work</h1>
+    <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto mr-[30%]">
+     Perfect solution for digital experience
+    </p>
+  </div>
+
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl rounded-full">
+    <div class="work-card bg-white p-4 rounded-xl shadow-md">
+      <img src="https://weareloop.com/wp-content/uploads/2022/02/nonprofit-website-design_feature.png" 
+           alt=""
+           title="My All Project" 
+           class="w-full h-64 object-cover rounded-lg">
+    </div>
+
+    <div class="work-card bg-white p-4 rounded-xl shadow-md">
+      <img src="https://www.digitally360.com/images/web-design-header.jpg" 
+           alt="" title="My Skills"
+           class="w-full h-64 object-cover rounded-lg">
+    </div>
+  </div>
+</section>
+
+<!-- section four -->
+ <section id="team" class="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-6">
+  
+  <div class="text-center mb-10 fade-up">
+    <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-3">People Talk About Us</h1>
+    <p class="text-gray-600 max-w-2xl mx-auto">
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Vero a nam nemo cumque voluptatem! Incidunt, iste minus dolores similique quidem nisi error libero sapiente amet..
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl relative mt-[100px]">
+
+    
+  <div class="testimonial-card bg-white p-6 rounded-xl shadow-md flex flex-col items-center justify-center h-[200px] ">
+      <div class="absolute -top-8 w-20 h-20 rounded-full overflow-hidden border-4 border-white shadow-md">
+        <img src="https://img.freepik.com/free-photo/close-up-portrait-handsome-smiling-young-man-white-t-shirt-blurry-outdoor-nature_176420-6305.jpg?semt=ais_hybrid&w=740&q=80" alt="Circle Image" class="w-full h-full object-cover">
+      </div>
+      <p class="text-gray-600 mt-10 text-center max-w-sm leading-relaxed">
+        Lorem ipsum dolor sit, amet consectetur  voluptate? Pariatur eligendi ipsa, asperiores eum, cupiditate assumenda totam
+      </p>
+      <hr color="black" size="3" width="80%">
+
+      <h1 class="text-1xl font-bold">Yaseen Khan</h1>
+      <p>Product Manager</p>
+      
+    </div>
+
+    
+    <div class="testimonial-card bg-white p-6 rounded-xl shadow-lg flex flex-col items-center justify-center md:mt-[-40px] relative mb-[40px] h-[200px]">
+      
+      <div class="absolute -top-8 w-20 h-20 rounded-full overflow-hidden border-4 border-white shadow-md">
+        <img src="https://images.pexels.com/photos/842811/pexels-photo-842811.jpeg?cs=srgb&dl=pexels-olly-842811.jpg&fm=jpg" alt="Circle Image" class="w-full h-full object-cover">
+      </div>
+      <p class="text-gray-600 mt-10 text-center max-w-sm leading-relaxed">
+        Lorem ipsum dolor sit, amet consectetur voluptate? Pariatur eligendi ipsa, asperiores eum, cupiditate assumenda totam
+      </p>
+      <hr color="black" size="3" width="80%">
+      <h1 class="text-1xl font-bold">Zuabir Khan</h1>
+      <p>Marketing Manager</p>
+    </div>
+
+   
+     <div class="testimonial-card bg-white p-6 rounded-xl shadow-md flex flex-col items-center justify-center h-[200px] ">
+      <div class="absolute -top-8 w-20 h-20 rounded-full overflow-hidden border-4 border-white shadow-md">
+        <img src="https://img.freepik.com/free-photo/close-up-portrait-handsome-smiling-young-man-white-t-shirt-blurry-outdoor-nature_176420-6305.jpg?semt=ais_hybrid&w=740&q=80" alt="Circle Image" class="w-full h-full object-cover">
+      </div>
+      <p class="text-gray-600 mt-10 text-center max-w-sm leading-relaxed">
+        Lorem ipsum dolor sit, amet consectetur  voluptate? Pariatur eligendi ipsa, asperiores eum, cupiditate assumenda totam
+      </p>
+      <hr color="black" size="3" width="80%">
+
+      <h1 class="text-1xl font-bold">Tanveer Khan</h1>
+      <p>Create Manager</p>
+      
+    </div>
+
+  </div>
+</section>
+
+ <!-- section five -->
+   
+  
+ <div id="footer" class="min-h-screen flex flex-col  bg-white w-[86%] ml-[7%] rounded-3xl shadow-md ">
+        
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 px-6 sm:px-8 lg:px-16 py-12 lg:py-20">
+            
+          
+            <div class="flex flex-col justify-center space-y-8 fade-left">
+                <div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-gray-900">
+                        Let's make something amazing toghther.
+                    </h1>
+                </div>
+                
+                <div>
+                    <p class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900">
+                        Start by <span class="text-orange-500">Hello Hi</span>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col justify-center space-y-8 fade-right">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-4">Information</h2>
+                    <p class="text-gray-600 text-sm sm:text-base">123 New York, FL 1234, Pakistan</p>
+                </div>
+                
+               
+               
+                
+                
+                <nav class="space-y-4">
+                  <a href="#home" class=" text-gray-600 hover:text-gray-900 text-sm font-semibold ">HOME</a>
+                  <br><br>
+                    <a href="#services" class=" text-gray-600 hover:text-gray-900 text-sm font-semibold ">SERVICES</a>
+                    <br><br>
+                    <a href="#experience" class=" text-gray-600 hover:text-gray-900 text-sm font-semibold ">EXPERIENCE</a>
+                    <br><br>
+                    <a href="#works" class=" text-gray-600 hover:text-gray-900 text-sm font-semibold ">WORKS</a>
+                    <br><br>
+                    <a href="#team" class=" text-gray-600 hover:text-gray-900 text-sm font-semibold ">TEAM</a>
+                    <br><br>
+                    <a href="#footer" class=" text-gray-600 hover:text-gray-900 text-sm font-semibold ">FOOTER</a>
+                </nav>
+            </div>
+        </div>
+        
+        
+        <div class="border-t border-gray-200"></div>
+        
+        
+        <footer class="px-6 sm:px-8 lg:px-16 py-8 lg:py-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-center">
+                
+                <div class="text-2xl font-bold text-gray-900">YASEEN KHAN</div>
+                
+                
+                <div class="text-center text-gray-600 text-sm">
+                    ©1220. All Rights Reserved
+                </div>
+                
+                
+                <div class="text-right text-sm">
+                    <span class="text-gray-600">Design by </span>
+                    <a href="#" class="text-teal-600 font-semibold hover:underline">APTECH MEDIA</a>
+                </div>
+            </div>
+        </footer>
+
+
+
+
+</body>
+</html>
